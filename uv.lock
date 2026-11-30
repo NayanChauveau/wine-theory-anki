@@ -1,6 +1,10 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 
 [[package]]
 name = "annotated-types"
@@ -76,6 +80,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/c9/02/bd72be9134d25ed78
 wheels = [
     { url = "https://files.pythonhosted.org/packages/02/08/9c41fb51ab5b43eb21674aff13df270e8ba6c4b29c8624e328dc7a9482af/distlib-0.4.3-py2.py3-none-any.whl", hash = "sha256:4b0ce306c966eb73bc3a7b6abad017c556dadd92c44701562cd528ac7fde4d5b", size = 470628, upload-time = "2026-06-12T08:04:50.506Z" },
 ]
+
+[[package]]
+name = "engrami"
+version = "0.4.1"
+source = { git = "https://github.com/NayanChauveau/engrami?subdirectory=cli&tag=v0.4.1#09814d5d0da5c188228c6c92a95929dbe9a24fbd" }
 
 [[package]]
 name = "filelock"
@@ -590,6 +599,7 @@ dependencies = [
 [package.optional-dependencies]
 dev = [
     { name = "basedpyright" },
+    { name = "engrami", marker = "python_full_version >= '3.13'" },
     { name = "jsonschema" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -599,6 +609,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.22" },
+    { name = "engrami", marker = "python_full_version >= '3.13' and extra == 'dev'", git = "https://github.com/NayanChauveau/engrami?subdirectory=cli&tag=v0.4.1" },
     { name = "genanki", specifier = ">=0.13.1" },
     { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4.23" },
     { name = "markdown", specifier = ">=3.7" },
