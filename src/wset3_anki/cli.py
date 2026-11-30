@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from wset3_anki.anki_connect import AnkiConnectError, push_packages
 from wset3_anki.build import BuildLang, build_language
+from wset3_anki.engrami import write_engrami
 from wset3_anki.import_extract import default_apkg_path, run_extract
 from wset3_anki.import_progress import ProgressStore
 from wset3_anki.json_schema import default_schema_path, schema_matches, write_schema
@@ -151,6 +153,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{result.skipped_untranslated} untranslated skipped)"
         )
         packages.append(path)
+        if lang in ("en", "fr"):
+            # Same notes in the Engrami format (dist/engrami/<lang>/deck.json); CI sets the version.
+            engrami_path = write_engrami(
+                result,
+                lang,
+                templates=templates,
+                out_dir=out_dir / "engrami",
+                version=os.environ.get("ENGRAMI_VERSION") or "local",
+            )
+            print(f"wrote {engrami_path}")
 
     if args.command == "push":
         try:
