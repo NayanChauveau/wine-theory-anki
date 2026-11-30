@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "engrami ; python_version >= '3.13'",
     "basedpyright>=1.22",
     "jsonschema>=4.23",
     "pre-commit>=4.0",
@@ -56,3 +57,6 @@ reportMissingTypeStubs = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.uv.sources]
+engrami = { git = "https://github.com/NayanChauveau/engrami", tag = "v0.4.1", subdirectory = "cli" }
