@@ -1,5 +1,7 @@
 # Wine Theory Anki
 
+[![Follow on Engrami](https://engrami.app/badge/nayan/wset3-wine.svg)](https://engrami.app/en/d/nayan/wset3-wine)
+
 An open, version-controlled and bilingual **Anki deck for advanced wine study**, built
 around the knowledge expected for the WSET Level 3 Award in Wines.
 
