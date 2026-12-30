@@ -39,7 +39,7 @@ legal rules, named anecdotes) against authoritative external sources and record 
 `review.sources`; see "External fact-checking" in
 [`import/AGENT_PLAYBOOK.md`](import/AGENT_PLAYBOOK.md).
 
-Packages are built and published by CI (`.github/workflows/ci.yml`) on every push to
+Packages are built and published by CI (`.github/workflows/deck.yml`) on every push to
 `main`; there is no manual build step.
 
 ## Final audit (2026-11-15/16)
