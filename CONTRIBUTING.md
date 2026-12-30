@@ -204,15 +204,11 @@ uv run wset3-anki import-status
 
 This internal migration is not required for ordinary card or code contributions.
 
-## Releases
+## Publishing
 
-Every successful push to `main` updates the rolling **Latest main build** release. GitHub
-Actions replaces its `wset3-vin-en.apkg` and `wset3-vin-fr.apkg` assets with the packages
-built from that commit.
-
-Maintainers create a permanent, versioned release by pushing a `vX.Y.Z` tag. The same
-workflow runs all checks, builds both packages and attaches them to a separate GitHub
-release.
+Every successful push to `main` publishes a new version of both editions on
+[Engrami](https://engrami.app/en/d/nayan/wset3-wine). Pull requests run the checks and build
+the packages without publishing.
 
 Stable note GUIDs are derived from the permanent card ID and language. That is why ID
 compatibility is treated as a release contract rather than a cosmetic convention.

@@ -96,8 +96,7 @@ French, an `awaiting-human` entry in the quality ledger and a final Fable audit.
 - [ ] Run `make check` after every change.
 - [ ] Inspect representative MCQ, basic and cloze cards from the CI packages on desktop
   and mobile.
-- [ ] Keep the rolling GitHub release healthy after pushes to `main`.
-- [ ] Create a versioned release when the follow-ups above are settled.
+- [ ] Check that each push to `main` publishes a new version on Engrami.
 
 ## Definition of done for a chapter
 

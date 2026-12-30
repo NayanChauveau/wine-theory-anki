@@ -5,15 +5,9 @@
 An open, version-controlled and bilingual **Anki deck for advanced wine study**, built
 around the knowledge expected for the WSET Level 3 Award in Wines.
 
-**Install and keep this deck up to date with [Deck Manager](https://github.com/NayanChauveau/anki-deck-manager).**
-Choose an English or French edition, add it once, and receive update offers inside
-Anki. You do not need Python or development tools to study.
-
-You can also follow the deck on [Engrami](https://engrami.app/en/d/nayan/wset3-wine): each
-push to `main` publishes a new version there.
-
-**[Get Deck Manager on AnkiWeb](https://ankiweb.net/shared/info/932198090)** ·
-**[Browse deck releases](https://github.com/NayanChauveau/wine-theory-anki/releases/latest)**
+**Install and keep this deck up to date with [Engrami](https://engrami.app/en/d/nayan/wset3-wine).**
+Choose an English or French edition, follow it once, and the Engrami add-on brings each new
+version into Anki. You do not need Python or development tools to study.
 
 > **Projet francophone ?** Le paquet français, les noms de paquets et l’interface des
 > cartes sont localisés. Le code et la documentation du dépôt restent principalement en
@@ -30,9 +24,9 @@ push to `main` publishes a new version there.
 - English and French Anki packages generated from the same card IDs.
 - MCQ, basic and cloze cards with localized deck names and interfaces.
 - Shuffled MCQ choices on every review.
-- Stable note identifiers, so importing a newer release updates existing notes without
+- Stable note identifiers, so a newer version updates existing notes without
   creating duplicates or resetting their scheduling.
-- Schema validation, tests and automated release builds.
+- Schema validation, tests and automated builds, published to Engrami.
 - A review workflow for factual accuracy, credible distractors and natural French.
 
 The project is a work in progress. English coverage is currently broader than French
@@ -42,48 +36,23 @@ are omitted from the French package.
 See the [project roadmap and completion checklist](ROADMAP.md) for the current migration,
 translation and quality-review status.
 
-## Install with Deck Manager — recommended
+## Install with Engrami
 
-Requires **Anki Desktop 26.09 or later**.
+1. In Anki, choose **Tools → Add-ons → Get Add-ons**, paste the code of the
+   [Engrami add-on](https://ankiweb.net/shared/info/33416300), **`33416300`**,
+   then restart Anki.
+2. Open the deck’s [page on Engrami](https://engrami.app/en/d/nayan/wset3-wine) and follow
+   it. Or, in Anki, open **Tools → Engrami → Add**, paste
+   `https://github.com/NayanChauveau/wine-theory-anki`, and choose the English or French
+   edition.
 
-1. Open [Deck Manager on AnkiWeb](https://ankiweb.net/shared/info/932198090)
-   and copy the add-on code: **`932198090`**.
-2. In Anki, choose **Tools → Add-ons → Get Add-ons**, paste the code, confirm,
-   then restart Anki. Open **Tools → Deck Manager**.
-3. Open the [latest deck release](https://github.com/NayanChauveau/wine-theory-anki/releases/latest).
-   Under **Assets**, copy the link address of your preferred package:
+After installing on your computer, sync Anki to study on your other devices.
 
-   | Edition | File to follow |
-   | --- | --- |
-   | English | `wset3-vin-en.apkg` |
-   | Français | `wset3-vin-fr.apkg` |
+### Updates
 
-4. Paste that file link into Deck Manager and confirm Anki’s import dialog.
-
-Use a **versioned asset link** containing `/releases/download/vX.Y.Z/` and the
-filename. The release page URL and `releases/latest` links are not accepted by
-Deck Manager. No GitHub account or token is needed.
-
-Both editions can coexist in the same collection as separate notes and deck trees.
-After importing on your computer, sync Anki to study on your other devices.
-
-### Updates without watching GitHub
-
-Deck Manager checks for new versions at startup, at most once every 24 hours.
-Choose **Import update** or **Later** when prompted, or use **Check** in Deck Manager
-at any time. An update downloads the package and opens Anki’s usual import dialog;
-you remain in control of the import settings.
-
-Stable note identities allow Anki to update existing notes. Your import settings
-determine how those updates are applied. Cards removed from a package are not
-automatically deleted from your collection.
-
-### Manual installation
-
-If you prefer, download the `.apkg` for your language from the
-[latest release](https://github.com/NayanChauveau/wine-theory-anki/releases/latest)
-and use **File → Import** in Anki. Check for new releases and repeat the import
-when you want to update; Deck Manager handles that checking for you.
+Each push to `main` publishes a new version on Engrami. In **Tools → Engrami**, **Check**
+looks for updates and **Apply** brings them in. Stable note identities let Engrami update
+existing notes and keep your review history.
 
 ## Contribute and build locally
 
@@ -250,7 +219,7 @@ schema/                 Generated JSON Schema for card YAML
 templates/              Anki HTML, CSS, JavaScript and localized UI/deck names
 src/wset3_anki/         Validator, builder and AnkiConnect integration
 tests/                  Unit and integration tests
-.github/                CI, release workflow and pull-request template
+.github/                CI workflow and pull-request template
 dist/                   Locally generated packages; not source
 ```
 
@@ -265,15 +234,13 @@ validation. If `src/wset3_anki/schema.py` changes, regenerate and commit the sch
 uv run wset3-anki schema
 ```
 
-## Releases
+## Publishing
 
-Each successful push to `main` passes the quality gate, builds both language packages
-and publishes the next stable patch release (`vX.Y.Z`). Pull requests run checks and
-build packages without publishing. This matches the current CI workflow.
+Each successful push to `main` passes the quality gate, builds both language editions
+and publishes a new version on [Engrami](https://engrami.app/en/d/nayan/wset3-wine). Pull
+requests run checks and build packages without publishing. This matches the current CI
+workflow (`.github/workflows/deck.yml`).
 
-The filenames stay `wset3-vin-en.apkg` and `wset3-vin-fr.apkg`, so Deck Manager can
-follow each edition independently. Publish a new version for new content;
-replacing a file under an existing version does not trigger an update offer.
 Released card, model and deck IDs remain permanent.
 
 ## License and attribution
