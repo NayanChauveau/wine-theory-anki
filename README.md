@@ -9,6 +9,9 @@ around the knowledge expected for the WSET Level 3 Award in Wines.
 Choose an English or French edition, add it once, and receive update offers inside
 Anki. You do not need Python or development tools to study.
 
+You can also follow the deck on [Engrami](https://engrami.app/en/d/nayan/wset3-wine): each
+push to `main` publishes a new version there.
+
 **[Get Deck Manager on AnkiWeb](https://ankiweb.net/shared/info/932198090)** ·
 **[Browse deck releases](https://github.com/NayanChauveau/wine-theory-anki/releases/latest)**
 
